@@ -51,7 +51,7 @@ final class AvailableCommandsRewriter extends TypedPacketRewriter
 			CommonTypes::putString($out, $command->getName());
 			CommonTypes::putString($out, $command->getDescription());
 			Byte::writeUnsigned($out, $command->getFlags() & 0xff);
-			Byte::writeUnsigned($out, CommandPermissions::fromName($command->getPermission()));
+			Byte::writeUnsigned($out, CommandPermissions::fromPacket($command->getPermission())->toOrdinal());
 			LE::writeSignedInt($out, $command->getAliasEnumIndex());
 
 			VarInt::writeUnsignedInt($out, count($command->getOverloads()));

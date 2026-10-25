@@ -7,6 +7,7 @@ namespace sova\multiprotocol\protocol\v1_19\rewriter;
 use pmmp\encoding\ByteBufferWriter;
 use pocketmine\network\mcpe\protocol\PlayerSkinPacket;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use pocketmine\network\mcpe\protocol\types\skin\SkinData;
 use sova\multiprotocol\packet\Direction;
 use sova\multiprotocol\packet\PacketWrapper;
 use sova\multiprotocol\packet\TypedPacketRewriter;
@@ -43,7 +44,7 @@ final class PlayerSkinRewriter extends TypedPacketRewriter
 		$this->skins->write($out, $skin->skin, $packet->session);
 		CommonTypes::putString($out, $skin->newSkinName);
 		CommonTypes::putString($out, $skin->oldSkinName);
-		CommonTypes::putBool($out, $skin->skin->isVerified());
+		CommonTypes::putBool($out, $skin->skin->getTrustedSkinFlag() === SkinData::TRUSTED_SKIN_TRUE);
 
 		$packet->replacePayload($out->getData());
 	}

@@ -39,7 +39,7 @@ final class CraftingEventRewriter extends TypedPacketRewriter
 				$count = VarInt::readUnsignedInt($in);
 				VarInt::writeUnsignedInt($out, $count);
 				for ($i = 0; $i < $count; ++$i) {
-					CommonTypes::putItemStackWrapper($out, $this->context->codecProtocolId, new ItemStackWrapper(0, $this->context->legacyItems->read($in)), false);
+					CommonTypes::putItemStackWrapper($out, $this->context->codecProtocolId, new ItemStackWrapper(0, $this->context->legacyItems->read($in)));
 				}
 			}
 			$packet->replacePayload($out->getData());

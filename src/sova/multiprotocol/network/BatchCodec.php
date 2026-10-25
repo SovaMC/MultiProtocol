@@ -39,8 +39,8 @@ final class BatchCodec
 		$body = substr($payload, 1);
 
 		return match ($algorithm) {
-			CompressionAlgorithm::NONE => $body,
-			$compressor->getNetworkId() => $compressor->decompress($body),
+			CompressionAlgorithm::NONE->value => $body,
+			$compressor->getNetworkType()->value => $compressor->decompress($body),
 			default => throw new DecompressionException('Batch compressed with unexpected algorithm ' . $algorithm),
 		};
 	}

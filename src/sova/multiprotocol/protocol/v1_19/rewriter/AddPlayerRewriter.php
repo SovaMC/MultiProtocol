@@ -52,10 +52,10 @@ final class AddPlayerRewriter extends TypedPacketRewriter
 		if ($this->legacyItems !== null) {
 			$this->legacyItems->write($out, $player->item->getItemStack());
 		} else {
-			CommonTypes::putItemStackWrapper($out, $this->codecProtocolId, $player->item, false);
+			CommonTypes::putItemStackWrapper($out, $this->codecProtocolId, $player->item);
 		}
 		if ($this->clientProtocolId >= Protocol1_18_30::PROTOCOL) {
-			VarInt::writeSignedInt($out, $player->gameMode);
+			VarInt::writeSignedInt($out, $player->gameMode->value);
 		}
 		CommonTypes::putEntityMetadata($out, $this->codecProtocolId, $player->metadata);
 

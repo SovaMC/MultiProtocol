@@ -158,7 +158,7 @@ final readonly class LegacyTransactionReader
 	 */
 	private function convertItem(ByteBufferReader $in, ByteBufferWriter $out): void
 	{
-		CommonTypes::putItemStackWrapper($out, $this->codecProtocolId, new ItemStackWrapper(0, $this->items->read($in)), false);
+		CommonTypes::putItemStackWrapper($out, $this->codecProtocolId, new ItemStackWrapper(0, $this->items->read($in)));
 	}
 
 	/**

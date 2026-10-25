@@ -59,7 +59,7 @@ final class ZlibHeaderCompressor implements Compressor
 		);
 	}
 
-	public function getNetworkId(): int
+	public function getNetworkType(): CompressionAlgorithm
 	{
 		return CompressionAlgorithm::ZLIB;
 	}

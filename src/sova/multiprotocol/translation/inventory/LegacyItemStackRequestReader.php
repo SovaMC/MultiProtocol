@@ -17,7 +17,6 @@ use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\DeprecatedCraf
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\ItemStackRequest;
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\ItemStackRequestAction;
 use pocketmine\network\mcpe\protocol\types\inventory\stackrequest\ItemStackRequestActionType;
-use pocketmine\network\mcpe\protocol\types\recipe\IntIdMetaItemDescriptor;
 use sova\multiprotocol\packet\Direction;
 use sova\multiprotocol\translation\item\LegacyItemCodec;
 use sova\multiprotocol\translation\recipe\LegacyRecipeIngredient;
@@ -100,7 +99,7 @@ final readonly class LegacyItemStackRequestReader
 		for ($i = 0, $count = VarInt::readUnsignedInt($in); $i < $count; ++$i) {
 			$stack = $items->read($in);
 			$results[] = new DeprecatedCraftingResultsEntry(
-				new IntIdMetaItemDescriptor($stack->getId(), $stack->getMeta()),
+				null,
 				$stack->getCount(),
 				$stack->getBlockRuntimeId(),
 				$stack->getRawExtraData()
@@ -123,6 +122,6 @@ final readonly class LegacyItemStackRequestReader
 			$ingredients[] = LegacyRecipeIngredient::read($in);
 		}
 
-		return new CraftRecipeAutoStackRequestAction($recipeId, $repetitions, 0, $ingredients);
+		return new CraftRecipeAutoStackRequestAction($recipeId, $repetitions, $ingredients, 0);
 	}
 }

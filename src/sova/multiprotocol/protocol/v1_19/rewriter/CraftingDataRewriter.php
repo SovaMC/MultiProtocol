@@ -70,7 +70,7 @@ final class CraftingDataRewriter extends TypedPacketRewriter
 		}
 		foreach ($data->multiRecipes as $recipe) {
 			VarInt::writeSignedInt($out, CraftingDataPacket::ENTRY_MULTI);
-			$recipe->encode($out, $this->codecProtocolId);
+			$recipe->encode($out);
 		}
 		foreach ($data->furnaceRecipes as $recipe) {
 			VarInt::writeSignedInt($out, $recipe->getTypeId());

@@ -53,9 +53,9 @@ final class PlayerAuthInputRewriter extends AbstractPacketRewriter
 		if ($this->hasInteractionMode) {
 			$packet->passthrough(VarInt::readUnsignedInt(...));
 		} else {
-			VarInt::writeUnsignedInt($packet->writer(), InteractionMode::TOUCH);
+			VarInt::writeUnsignedInt($packet->writer(), InteractionMode::TOUCH->value);
 		}
-		if ($playMode === PlayMode::VR) {
+		if ($playMode === PlayMode::VR->value) {
 			$packet->passthroughBytes(self::VECTOR3_LENGTH);
 		}
 		if ($this->hasTick) {

@@ -9,6 +9,8 @@ use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\types\AbilitiesData;
 use pocketmine\network\mcpe\protocol\types\AbilitiesLayer;
+use pocketmine\network\mcpe\protocol\types\command\CommandPermissions;
+use pocketmine\network\mcpe\protocol\types\PlayerPermissions;
 
 final class LegacyAdventureSettings
 {
@@ -55,7 +57,7 @@ final class LegacyAdventureSettings
 
 	public function write(ByteBufferWriter $out): void
 	{
-		self::writeAbilities($out, $this->abilities ?? new AbilitiesData(0, 0, 0, []), $this->flags());
+		self::writeAbilities($out, $this->abilities ?? new AbilitiesData(CommandPermissions::NORMAL, PlayerPermissions::VISITOR, 0, []), $this->flags());
 	}
 
 	public static function writeAbilities(ByteBufferWriter $out, AbilitiesData $abilities, int $flags = 0): void
@@ -76,9 +78,9 @@ final class LegacyAdventureSettings
 		}
 
 		VarInt::writeUnsignedInt($out, $flags);
-		VarInt::writeUnsignedInt($out, $abilities->getCommandPermission());
+		VarInt::writeUnsignedInt($out, $abilities->getCommandPermission()->toOrdinal());
 		VarInt::writeUnsignedInt($out, $flags2);
-		VarInt::writeUnsignedInt($out, $abilities->getPlayerPermission());
+		VarInt::writeUnsignedInt($out, $abilities->getPlayerPermission()->value);
 		VarInt::writeUnsignedInt($out, 0);
 		LE::writeSignedLong($out, $abilities->getTargetActorUniqueId());
 	}

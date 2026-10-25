@@ -70,7 +70,7 @@ final class StartGameRewriter extends TypedPacketRewriter
 	{
 		CommonTypes::putActorUniqueId($out, $startGame->actorUniqueId);
 		CommonTypes::putActorRuntimeId($out, $startGame->actorRuntimeId);
-		VarInt::writeSignedInt($out, $startGame->playerGamemode);
+		VarInt::writeSignedInt($out, $startGame->playerGamemode->value);
 		CommonTypes::putVector3($out, $startGame->playerPosition);
 		LE::writeFloat($out, $startGame->pitch);
 		LE::writeFloat($out, $startGame->yaw);
@@ -144,7 +144,7 @@ final class StartGameRewriter extends TypedPacketRewriter
 		}
 		$settings->spawnSettings->write($out);
 		VarInt::writeSignedInt($out, $settings->generator);
-		VarInt::writeSignedInt($out, $settings->worldGamemode);
+		VarInt::writeSignedInt($out, $settings->worldGamemode->value);
 		VarInt::writeSignedInt($out, $settings->difficulty);
 		CommonTypes::putBlockPosition($out, $settings->spawnPosition, false);
 		CommonTypes::putBool($out, $settings->hasAchievementsDisabled);
@@ -178,7 +178,7 @@ final class StartGameRewriter extends TypedPacketRewriter
 		}
 		CommonTypes::putBool($out, $settings->hasBonusChestEnabled);
 		CommonTypes::putBool($out, $settings->hasStartWithMapEnabled);
-		VarInt::writeSignedInt($out, $settings->defaultPlayerPermission);
+		VarInt::writeSignedInt($out, $settings->defaultPlayerPermission->value);
 		LE::writeSignedInt($out, $settings->serverChunkTickRadius);
 		CommonTypes::putBool($out, $settings->hasLockedBehaviorPack);
 		CommonTypes::putBool($out, $settings->hasLockedResourcePack);

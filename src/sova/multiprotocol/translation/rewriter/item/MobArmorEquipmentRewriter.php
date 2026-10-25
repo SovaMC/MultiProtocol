@@ -31,7 +31,7 @@ final class MobArmorEquipmentRewriter extends TypedPacketRewriter
 			$out = new ByteBufferWriter();
 			CommonTypes::putActorRuntimeId($out, CommonTypes::getActorRuntimeId($in));
 			for ($i = 0; $i < 4; ++$i) {
-				CommonTypes::putItemStackWrapper($out, $this->context->codecProtocolId, new ItemStackWrapper(0, $this->context->legacyItems->read($in)), false);
+				CommonTypes::putItemStackWrapper($out, $this->context->codecProtocolId, new ItemStackWrapper(0, $this->context->legacyItems->read($in)));
 			}
 			$packet->replacePayload($out->getData());
 		}

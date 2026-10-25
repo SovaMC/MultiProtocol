@@ -10,6 +10,7 @@ use pmmp\encoding\LE;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\PlayerListPacket;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use pocketmine\network\mcpe\protocol\types\skin\SkinData;
 use sova\multiprotocol\packet\Direction;
 use sova\multiprotocol\packet\PacketWrapper;
 use sova\multiprotocol\packet\TypedPacketRewriter;
@@ -32,16 +33,19 @@ final class PlayerListRewriter extends TypedPacketRewriter
 
 	public function rewrite(PacketWrapper $packet): void
 	{
-		if ($this->skins->isNative($packet->session) || $this->peek($packet)->type !== PlayerListPacket::TYPE_ADD) {
+		if ($this->skins->isNative($packet->session)) {
 			return;
 		}
 
-		$list = $this->peek($packet);
+		$entries = $this->peek($packet)->getEntries();
+		if ($entries === [] || $entries[0]->type !== PlayerListPacket::TYPE_ADD) {
+			return;
+		}
 
 		$out = new ByteBufferWriter();
 		Byte::writeUnsigned($out, self::ADD);
-		VarInt::writeUnsignedInt($out, count($list->entries));
-		foreach ($list->entries as $entry) {
+		VarInt::writeUnsignedInt($out, count($entries));
+		foreach ($entries as $entry) {
 			CommonTypes::putUUID($out, $entry->uuid);
 			CommonTypes::putActorUniqueId($out, $entry->actorUniqueId);
 			CommonTypes::putString($out, $entry->username);
@@ -52,8 +56,8 @@ final class PlayerListRewriter extends TypedPacketRewriter
 			CommonTypes::putBool($out, $entry->isTeacher);
 			CommonTypes::putBool($out, $entry->isHost);
 		}
-		foreach ($list->entries as $entry) {
-			CommonTypes::putBool($out, $entry->skinData->isVerified());
+		foreach ($entries as $entry) {
+			CommonTypes::putBool($out, $entry->skinData->getTrustedSkinFlag() === SkinData::TRUSTED_SKIN_TRUE);
 		}
 
 		$packet->replacePayload($out->getData());

@@ -31,7 +31,7 @@ final class MobEquipmentRewriter extends TypedPacketRewriter
 			$in = $packet->reader();
 			$out = new ByteBufferWriter();
 			CommonTypes::putActorRuntimeId($out, CommonTypes::getActorRuntimeId($in));
-			CommonTypes::putItemStackWrapper($out, $this->context->codecProtocolId, new ItemStackWrapper(0, $this->context->legacyItems->read($in)), false);
+			CommonTypes::putItemStackWrapper($out, $this->context->codecProtocolId, new ItemStackWrapper(0, $this->context->legacyItems->read($in)));
 			$out->writeByteArray($in->readByteArray(3));
 			$packet->replacePayload($out->getData());
 		}
